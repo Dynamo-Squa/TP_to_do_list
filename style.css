@@ -1,0 +1,100 @@
+body{
+    background-color: #F3F4F6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+header{
+    text-align: center;
+}
+section{
+    max-width: 600px;
+    border: solid #FFFFFF 1px;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: #FFFFFF;
+}
+article{
+    background-color: #F9FAFB;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+label{
+    margin-bottom: 5px;
+}
+label, input{
+    display: block;
+}
+input[type="text"], select, textarea{
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    box-sizing: border-box;
+    background-color: #F9FAFB;
+    
+}
+textarea{
+    height: 100px;
+}
+#boutons_formulaires{
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+button{
+    padding: 10px;
+    border-radius: 10px;
+    border: hidden;
+    
+}
+input[type="button"]{
+    padding: 10px;
+    border-radius: 10px;
+    color: #FFFFFF;
+    background-color: #16A34A;
+    border: hidden;
+}
+.titre_span{
+    background-color: #FFFFFF;
+    border: solid 1px #D7DBE0;
+    padding: 5px ;
+    border-radius: 15px;
+    margin: 10px;
+    color: #6B7280;
+}
+.date_span{
+    margin-right: 50px;
+     color: #6B7280;
+}
+.afficher{
+    background-color: #2563EB;
+    color: #FFFFFE;
+}
+.modifier{
+    background-color: #D97706;
+    color: #FFFFFE;
+}
+.supprimer{
+    background-color: #DC2626;
+    color: #FFFFFE;
+}
+
+.pop_up{
+    display: inline-block;
+    position:relative;
+    cursor: pointer;
+    visibility: hidden;
+}
+@media (min-width: 768px){
+    body div{
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+}
+    section {
+        width: 50%;
+    }
+}

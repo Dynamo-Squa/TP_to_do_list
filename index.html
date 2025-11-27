@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Todo List - Gestion simple</h1>
+        <p>
+            Ajoutez, affichez, modifiez et supprimez des tâches
+        </p>
+    </header>
+    <div>
+
+        <section id="nouvelle_tache">
+        <h2>Nouvelle tâche</h2>
+        <form action=""> 
+            <label for="titre">Titre *</label>
+            <input type="text" placeholder="Ex: Appeler le client" id="titre" name="titre">
+            <label for="categorie">Catégorie</label>
+            <select name="categorie" id="categorie">
+                <option value="general">Général</option>
+                <option value="travail">Travail</option>
+                <option value="etudes">Etudes</option>
+            </select>
+            <label for="description"></label>
+            <textarea name="description" id="description" placeholder="Détails, liens, étapes..."></textarea>
+            <div id="boutons_formulaires">
+                <button id="restart_button">Réinitialiser</button>
+                <input type="button" value="Ajouter" name="ajouter" id="ajouter">
+            </div>
+            
+        </form>
+    </section>
+
+    <section id="mes_taches">
+        <h2>Mes Tâches</h2>
+        <article>
+            <h3>Finir exercice html/css</h3>
+            <span class="titre_span">Etudes</span>
+            <span class="date_span">crée le 22/10/2025 11:42:22</span>
+            <button class="afficher">Afficher</button>
+            <button class="modifier">Modifier</button>
+            <button class="supprimer">Supprimer</button>
+        </article>
+        <article>
+            <h3>Finir exercice html/css</h3>
+            <span class="titre_span">Etudes</span>
+            <span class="date_span">crée le 22/10/2025 11:42:22</span>
+            <button class="afficher">Afficher</button>
+            <button class="modifier">Modifier</button>
+            <button class="supprimer">Supprimer</button>
+        </article>
+        
+    </section>
+
+    </div>
+    <div class="pop_up">Moko</div>
+    <script src="script.js"></script>
+</body>
+
+</html>
