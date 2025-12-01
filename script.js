@@ -4,7 +4,10 @@ const descriptionInput = document.getElementById("description");
 const ajouterBtn = document.getElementById("ajouter");
 const restartBtn = document.getElementById("restart_button");
 const sectionTask = document.getElementById("mes_taches");
+const afficherBtn = document.getElementById("afficher")
 const supprBtn = document.getElementById("supprimer")
+const dialog = document.querySelector("dialog");
+const closeButton = document.querySelector("#fermer");
 
 let id = 1;
 let todos = [];
@@ -37,26 +40,58 @@ function displayTask(todoObject){
             <h3>${todoObject.titre}</h3>
             <span class="titre_span">${escapeHtml(todoObject.categorie)}</span>
             <span class="date_span">crée le ${escapeHtml(todoObject.date)} ${escapeHtml(todoObject.heure)}</span>
-            <button id="afficher" class="afficher">Afficher</button>
+            <button id="afficher" class="afficher" onclick="displayPopup(${todoObject.id})">Afficher</button>
             <button id="modifier" class="modifier">Modifier</button>
             <button id="supprimer" class="supprimer" onclick="supprTodo(${todoObject.id})">Supprimer</button>
             
             `
     sectionTask.appendChild(article);
     saveTodos();
-    
-    
+
+
 }
+
+function displayPopup(todoId){
+    if (todoId === id){
+        dialog.showModal();
+        closeButton.addEventListener("click", () => {
+        dialog.close();
+        console.log("ok")
+    });
+    }
+}
+
 function supprTodo(todoId){
         if (confirm("Êtes-vous sûr de vouloir supprimer cette tâche ?")){
             
             todos = todos.filter((todo) => todo.id != todoId);
+            saveTodos();
+            loadTodos();
 
     }
     
 }
 function saveTodos(){
     localStorage.setItem("todos", JSON.stringify(todos));
+}
+function loadTodos(){
+    const articles = document.querySelectorAll("section article")
+    articles.forEach(function(article){
+        
+            article.remove();
+    })
+    const todosString = localStorage.getItem("todos");
+  if (!todosString) return;
+
+  todos = JSON.parse(todosString);
+
+  todos.forEach(function (todo) {
+    if (todo.id >= id) {
+      id = todo.id + 1;
+    }
+    console.log("nextid", id);
+    displayTask(todo);
+  });
 }
 
 function addTodo(){
@@ -79,3 +114,4 @@ function addTodo(){
 
 
 ajouterBtn.addEventListener("click", addTodo);
+loadTodos();

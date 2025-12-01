@@ -48,6 +48,7 @@ button{
     padding: 10px;
     border-radius: 10px;
     border: hidden;
+    cursor: pointer;
     
 }
 input[type="button"]{
@@ -56,6 +57,7 @@ input[type="button"]{
     color: #FFFFFF;
     background-color: #16A34A;
     border: hidden;
+    cursor: pointer;
 }
 .titre_span{
     background-color: #FFFFFF;
@@ -81,12 +83,14 @@ input[type="button"]{
     background-color: #DC2626;
     color: #FFFFFE;
 }
-
-.pop_up{
-    display: inline-block;
-    position:relative;
-    cursor: pointer;
-    visibility: hidden;
+dialog {
+  border-radius: 16px;
+  width: min(640px, 92vw);
+  padding: 0;
+}
+::backdrop {
+  background-color: grey;
+  opacity: 0.5;
 }
 @media (min-width: 768px){
     body div{
